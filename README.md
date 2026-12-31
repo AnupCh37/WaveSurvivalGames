@@ -117,7 +117,7 @@ Contributions are welcome.
 
 ## Author
 
-Created by [Anup Chhetri](https://github.com/AnupCh37).
+Created by [Anup Chaulagain](https://github.com/AnupCh37).
 
 ## License
 

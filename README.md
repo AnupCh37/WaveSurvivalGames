@@ -1,146 +1,124 @@
 # Wave Survival Game
 
-A 2D top-down survival game built with C++ and SFML where you fight waves of enemies in a prison like environment.
+A fast-paced 2D top-down survival game built with C++20 and SFML 2.6. Fight through escalating waves of enemies, survive for as long as possible, and set a new personal best.
 
-## 🎮 Game Features
+## Features
 
-- **Wave-based Combat**: Survive increasingly difficult waves of enemies
-- **Dynamic Gameplay**: Player speed and damage increase with each wave
-- **Tile-based Map**: Navigate through a prison environment with collision detection
-- **Sound Effects**: Immersive audio for attacks, movement, and impacts
-- **Menu System**: Intro menu and game over screen with statistics
-- **Pause Functionality**: Pause/resume gameplay at any time
+- Wave-based enemy progression
+- Animated player character and enemies
+- Mouse-aimed bow combat
+- Tile-based prison environment
+- Collision detection
+- Health, enemy, and wave UI
+- Background music and sound effects
+- Intro menu, pause screen, and game-over statistics
+- Responsive letterbox scaling
 
-## 🕹️ Controls
+## Controls
 
-- **WASD**: Move player
-- **Mouse**: Aim weapon
-- **Left Click**: Shoot arrows
-- **ESC**: Pause/Unpause game
+| Action | Input |
+| --- | --- |
+| Move | `W`, `A`, `S`, `D` |
+| Aim | Mouse |
+| Shoot | Left mouse button |
+| Pause / resume | `Esc` or the pause button |
 
-## 📋 Requirements
+## Screenshots
 
-### Prerequisites
-- C++20 or later
-- Visual Studio 2022 (or compatible IDE)
+Screenshots can be added here once the project is packaged or captured.
+
+## Requirements
+
+- Windows 10 or 11
+- Visual Studio 2022
+- Desktop development with C++ workload
 - SFML 2.6.0
 
-### Dependencies
-- SFML Graphics
-- SFML Audio
-- SFML System
-- SFML Window
+The solution targets C++20 and includes `x64` and `Win32` configurations.
 
-## 🔧 Installation
+## Getting Started
 
-### 1. Clone the Repository
-```bash
-git clone https://github.com/AnupCh37/WaveSurvivalGame.git
-cd WaveSurvivalGame
+### 1. Clone the repository
+
+```powershell
+git clone https://github.com/AnupCh37/WaveSurvivalGames.git
+cd WaveSurvivalGames
 ```
 
 ### 2. Install SFML
-Download SFML 2.6.0 from [SFML's official website](https://www.sfml-dev.org/download.php)
 
-### 3. Configure Project
-Update the SFML paths in the project properties:
-- Include directories: `C:\path\to\SFML-2.6.0\include`
-- Library directories: `C:\path\to\SFML-2.6.0\lib`
+Download **SFML 2.6.0** for Visual C++ and extract it to a location on your machine.
 
-### 4. Build and Run
-Open `WaveSurvivalGame.vcxproj` in Visual Studio and build the solution.
+### 3. Configure the project
 
-## 📁 Project Structure
+Open `WaveSurvivalGame.sln` in Visual Studio, then update the project properties for both the active configuration and platform:
 
+1. Open **Project > Properties**.
+2. Under **C/C++ > General > Additional Include Directories**, add the SFML `include` directory.
+3. Under **Linker > General > Additional Library Directories**, add the SFML `lib` directory.
+4. Under **Linker > Input > Additional Dependencies**, ensure these libraries are included:
+
+```text
+sfml-graphics-d.lib
+sfml-window-d.lib
+sfml-audio-d.lib
+sfml-system-d.lib
 ```
-WaveSurvivalGame/
-├── Assets/
-│   ├── Player/Texture/          # Player sprites
-│   ├── GunAssets/PNG/           # Weapon and projectile sprites
-│   ├── World/Prison/            # Tileset and map assets
-│   ├── Sounds/                  # Sound effects
-│   ├── GameMusic/               # Background music
-│   ├── Fonts/                   # Game fonts
-│   └── UI/                      # UI elements
-├── levels/                      # CSV map files
-├── Source Files/
-│   ├── main.cpp                 # Game entry point
-│   ├── Player.cpp/h             # Player logic
-│   ├── Enemy.cpp/h              # Enemy AI
-│   ├── WaveManager.cpp/h        # Wave spawning system
-│   ├── Collision.cpp/h          # Collision detection
-│   ├── Sound.cpp/h              # Audio system
-│   ├── Menu.cpp/h               # Menu screens
-│   ├── TileMap.cpp/h            # Tile rendering
-│   └── ...                      # Additional components
+
+Use the release (`-s` or non-suffixed) variants for Release configurations as needed.
+
+### 4. Build and run
+
+Set the solution configuration to **Debug** or **Release** and the platform to **x64**, then press `F5` or select **Debug > Start Debugging**.
+
+Run the executable from the repository root so relative paths such as `Assets/` and `levels/` resolve correctly.
+
+## Project Structure
+
+```text
+WaveSurvivalGames/
+├── WaveSurvivalGame/
+│   ├── Assets/          # Textures, sprites, fonts, music, and sound effects
+│   ├── levels/          # CSV-based tile maps
+│   ├── *.cpp / *.h      # Game systems and source code
+│   └── main.cpp         # Application entry point
+├── WaveSurvivalGame.sln
 └── README.md
 ```
 
-## 🎯 Game Mechanics
+## Core Systems
 
-### Player
-- Health: 100 HP
-- Speed increases with each wave
-- Arrow damage increases with each wave
-- Takes damage when hit by enemies
+- **Player**: Movement, animation, health, aiming, and bow firing
+- **Enemy**: Enemy movement, health, animation, and combat behavior
+- **WaveManager**: Wave progression and player difficulty scaling
+- **TileMap**: Tile rendering and map loading
+- **Collision**: Player and tile collision checks
+- **Menu / Pause**: Main menu, game-over stats, and pause state
+- **Sound / Music**: SFML audio and looping background music
 
-### Enemies
-- Follow player using pathfinding
-- Attack on contact
-- Health bar displayed above sprite
-- Animated movement and idle states
+## Wave Progression
 
-### Wave System
-- Wave 1: 2 enemies
-- Wave 2: 16 enemies (two spawn groups)
-- Wave 3: 4 enemies
-- Wave 4: 6 enemies
-- Wave 5: 7 enemies
-- Wave 6: 3 fast enemies
-- 3-second delay between waves
+The game begins with Wave 1 and adds more enemy encounters as waves advance. A short delay appears between defeated waves, while player movement speed and arrow damage increase based on the current wave.
 
-## 🎨 Assets Required
+## Development
 
-Ensure you have the following assets in the `Assets` folder:
-- Player textures: `idle.png`, `walk.png`
-- Enemy textures: `Orc_idle.png`, `Orc_walk.png`
-- Weapon assets: `arrow.png`, `assaultrifle.png`
-- Tileset: `tilesheet.png`
-- Sounds: `arrow_shoot.ogg`, `footsteps.ogg`, `player_hurt.ogg`, etc.
-- Fonts: `arial.ttf`, `OldLondon.ttf`
-- Music: `gameloop.ogg`
+Open `WaveSurvivalGame.sln` in Visual Studio 2022. Main source files live in `WaveSurvivalGame/`, with assets stored in `WaveSurvivalGame/Assets/` and map data in `WaveSurvivalGame/levels/`.
 
-## 🐛 Known Issues
+When changing SFML configuration, keep the library platform, build configuration, and Visual Studio runtime settings consistent.
 
-- Enemy health bar color logic has minor conditional issues
-- Some tile collision IDs are hardcoded
+## Contributing
 
-## 🚀 Future Enhancements
+Contributions are welcome.
 
-- [ ] Add more enemy types
-- [ ] Implement power-ups and upgrades
-- [ ] Add difficulty settings
-- [ ] Create more maps
-- [ ] Add boss battles
-- [ ] Implement score multipliers
+1. Fork the repository.
+2. Create a feature branch.
+3. Make a focused change.
+4. Open a pull request with a clear description and testing notes.
 
-## 📝 License
+## Author
 
-This project is open source and available under the MIT License.
+Created by [Anup Chhetri](https://github.com/AnupCh37).
 
-## 👥 Contributing
+## License
 
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## 📧 Contact
-
-email: anup37@icloud.com
-
-## 🙏 Acknowledgments
-
-- SFML development team for the excellent multimedia library
-- Asset creators (please credit your asset sources here)
-
----
-
-**Enjoy the game and good luck surviving the waves!** 🎮
+No license file is currently included. Please contact the repository owner before using this project outside personal or educational development.
